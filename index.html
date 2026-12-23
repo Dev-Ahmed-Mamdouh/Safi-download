@@ -236,7 +236,7 @@
 
   <section class="hero">
     <div>
-      <span class="pill">إصدار 1.0.0 — يعمل على ويندوز</span>
+      <span class="pill">إصدار <span id="heroVersion">1.0.0</span> — يعمل على ويندوز</span>
       <h1>نقطة بيع وإدارة مخازن <span>تشتغل بسرعة البقالة</span></h1>
       <p class="lead">كاشير سريع، جرد من غير ما تقفل المحل، وصل حراري، وتقارير تقولك ربحك الحقيقي يوم بيوم. مبني للسوبر ماركت والبقالة والعطارة والمحامص.</p>
       <div class="cta">
@@ -245,7 +245,7 @@
       </div>
       <div class="meta">
         <div>النسخة التجريبية <b>15 يوم</b></div>
-        <div>الحجم <b>يظهر بعد الرفع</b></div>
+        <div>الحجم <b id="heroSize">—</b></div>
         <div>اللغة <b>عربي</b></div>
       </div>
     </div>
@@ -417,6 +417,8 @@
       document.getElementById('dlBtn').href = latest.browser_download_url;
       document.getElementById('dlVersion').textContent = version(latest);
       document.getElementById('dlSize').textContent = (latest.size / 1048576).toFixed(1) + " MB";
+      document.getElementById('heroSize').textContent = document.getElementById('dlSize').textContent;
+      document.getElementById('heroVersion').textContent = version(latest);
     }catch(e){ count.textContent = "—"; }
   }
 
